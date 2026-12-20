@@ -1,0 +1,13 @@
+import { Redirect } from 'expo-router';
+import { useAuth } from '@/context/AuthContext';
+import { isSupabaseConfigured } from '@/services/supabase';
+
+export default function Index() {
+  const { session, loading } = useAuth();
+
+  if (loading) return null;
+  if (!isSupabaseConfigured || session) {
+    return <Redirect href="/(tabs)" />;
+  }
+  return <Redirect href="/(auth)/login" />;
+}
